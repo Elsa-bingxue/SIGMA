@@ -14,6 +14,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import warnings
 
 
 MANUSCRIPT_VERSION = "manuscript-v1"
@@ -36,9 +37,10 @@ FIGURE_BUILDERS = {
 
 
 def manuscript_manifest() -> dict:
-    """Return the frozen program and figure-builder manifest."""
+    """Return the historical manuscript-v1 manifest, not the current six figures."""
     return {
         "schema_version": 1,
+        "scope": "historical manuscript-v1; not the current six-figure manuscript",
         "manuscript_version": MANUSCRIPT_VERSION,
         "package_version": __version__,
         "random_seed": 0,
@@ -63,6 +65,12 @@ def reproduce_manuscript_figures(project_root, *, figures=None) -> list[Path]:
     supplied project must already contain the manuscript analysis scripts and
     reference inputs named by those scripts.
     """
+    warnings.warn(
+        "reproduce_manuscript_figures uses the historical manuscript-v1 figure "
+        "numbering, not the current six-figure manuscript. Use the matching "
+        "project source-data index for the current figures.",
+        FutureWarning, stacklevel=2,
+    )
     root = Path(project_root).resolve()
     requested = list(FIGURE_BUILDERS) if figures is None else list(figures)
     unknown = sorted(set(requested).difference(FIGURE_BUILDERS))

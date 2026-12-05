@@ -101,7 +101,7 @@ def rank_interface_metabolites(
             finite & (np.abs(d) >= far_cut),
         )
     neighbors = NearestNeighbors(n_neighbors=min(n_neighbors + 1, len(xy))).fit(xy)
-    indices = neighbors.kneighbors(return_distance=False)[:, 1:]
+    indices = neighbors.kneighbors(xy, return_distance=False)[:, 1:]
     edge_left = np.repeat(np.arange(len(xy)), indices.shape[1])
     edge_right = indices.ravel()
     valid_model = np.isfinite(d) & np.isfinite(region)

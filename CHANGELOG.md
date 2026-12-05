@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.3 — 5 December 2026
+
+- Fix spatial-continuity neighbour queries, retaining the nearest other position and supporting small sections.
+- Retain the original model and distance-profile Ward grouping; the experimental consensus module is not shipped.
+- Document frozen programme assignments separately from new discovery and label the manuscript-v1 figure helper as historical.
+- Preserve continuous distance and explicit tissue-side near/far behavior from 0.3.2.
+
+
 ## 0.3.2 — 26 November 2026
 
 This patch adds continuous interface coordinates and corrects side-specific near/far comparisons. The original SIGMA training architecture and loss remain unchanged.
