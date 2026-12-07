@@ -5,20 +5,36 @@ from sklearn.preprocessing import RobustScaler
 
 
 def get_msi_matrix(adata, layer=None):
-    """Return an n_spots x n_features MSI matrix from AnnData."""
+    """Select MSI using the same SM variable mask as downstream analyses.
+
+    Explicit layers take precedence, followed by the SM-only ``uns['msi']``,
+    ``layers['raw']`` and ``X``. Layers and X share AnnData's variable axis;
+    mixed SM/ST objects are subset to SM without modifying the input object.
+    """
     if layer is not None:
-        if layer not in adata.layers:
-            raise KeyError(f"Layer {layer!r} not found in adata.layers")
-        return adata.layers[layer]
+        return resolve_sm_matrix(adata, f"layer:{layer}")[0]
     if "msi" in adata.uns:
-        x = adata.uns["msi"]
-        if hasattr(x, "shape") and x.shape[0] == adata.n_obs:
-            return x
+        return resolve_sm_matrix(adata, "msi_uns")[0]
     if "raw" in adata.layers:
-        x = adata.layers["raw"]
-        if hasattr(x, "shape") and x.shape[0] == adata.n_obs:
-            return x
-    return adata.X
+        return resolve_sm_matrix(adata, "raw")[0]
+    return resolve_sm_matrix(adata, "X")[0]
+
+
+def _sm_variable_mask(adata):
+    """Resolve annotated SM columns; reject ST-only or conflicting annotations."""
+    masks = []
+    for key in ("feature_type", "type"):
+        if key in adata.var:
+            labels = adata.var[key].astype(str).to_numpy()
+            if np.isin(labels, ["SM", "ST"]).any():
+                masks.append(labels == "SM")
+    if not masks:
+        return None  # Unannotated inputs are documented to contain MSI only.
+    if any(not np.array_equal(masks[0], mask) for mask in masks[1:]):
+        raise ValueError("Conflicting SM/ST annotations in feature_type and type.")
+    if not masks[0].any():
+        raise ValueError("No SM features found; an ST-only matrix is not an MSI input.")
+    return masks[0]
 
 
 def resolve_sm_matrix(adata, matrix_source="X"):
@@ -53,19 +69,13 @@ def resolve_sm_matrix(adata, matrix_source="X"):
         if "msi" not in adata.uns:
             raise KeyError("adata.uns['msi'] is required for matrix_source='msi_uns'")
         matrix = adata.uns["msi"]
-        if matrix.shape[0] != adata.n_obs:
-            raise ValueError("adata.uns['msi'] has incompatible spot count")
+        if not hasattr(matrix, "shape") or len(matrix.shape) != 2 or matrix.shape[0] != adata.n_obs or matrix.shape[1] == 0:
+            raise ValueError("adata.uns['msi'] must have shape (n_obs, n_SM_features) with at least one feature")
         names = np.asarray(adata.uns.get("mz_features", [f"mz_{j}" for j in range(matrix.shape[1])])).astype(str)
         if len(names) != matrix.shape[1]:
             raise ValueError("adata.uns['mz_features'] does not match adata.uns['msi']")
         return matrix, names
-    mask = None
-    for key in ("feature_type", "type"):
-        if key in adata.var:
-            candidate = adata.var[key].astype(str).to_numpy() == "SM"
-            if candidate.any():
-                mask = candidate
-                break
+    mask = _sm_variable_mask(adata)
     view = adata[:, mask] if mask is not None else adata
     if source == "X":
         matrix = view.X

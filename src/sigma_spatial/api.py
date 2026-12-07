@@ -63,7 +63,7 @@ def run_sigma(
     if spatial_key != "spatial":
         result.obsm["spatial"] = result.obsm[spatial_key].copy()
     temporary_key = "_sigma_public_anchor"
-    anchor = result.obs[anchor_key].to_numpy()
+    anchor = result.obs[anchor_key].to_numpy(dtype=float, na_value=np.nan)
     labels = ["Tumor" if value == 1 else "Stroma" if value == 0 else None for value in anchor]
     result.obs[temporary_key] = labels
     estimator = SIGMA(n_components=n_components, k=n_neighbors, seed=random_state, device=device)

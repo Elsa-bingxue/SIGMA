@@ -30,7 +30,10 @@ def main():
     assert not site.ENABLE_USER_SITE
     before = json.loads((root / 'packages_before.json').read_text())
     assert {p['name'].lower() for p in before} <= {'pip', 'setuptools', 'wheel'}
-    assert sigma.__version__ == '0.3.2'
+    assert sigma.__version__ == metadata.version('sigma-omics')
+    expected_version = os.environ.get('SIGMA_EXPECTED_VERSION')
+    if expected_version:
+        assert sigma.__version__ == expected_version
     assert Path(metadata.distribution('sigma-omics')._path).is_relative_to(Path(sys.prefix))
     source = os.environ['INSTALL_SOURCE']
     imported = Path(sigma.__file__).resolve()

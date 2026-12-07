@@ -1,4 +1,4 @@
-# Installing SIGMA 0.3.3
+# Installing SIGMA 0.3.4
 
 The PyPI distribution is **sigma-omics** and the import package is **sigma_spatial**.
 Use Python 3.10 or later; Python 3.11 is the recommended release-test environment.
@@ -9,7 +9,7 @@ Use Python 3.10 or later; Python 3.11 is the recommended release-test environmen
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install --prefer-binary "sigma-omics==0.3.3"
+python -m pip install --prefer-binary "sigma-omics==0.3.4"
 python -m pip check
 python -c "import sigma_spatial; print(sigma_spatial.__version__)"
 ```
@@ -23,7 +23,7 @@ Python environments.
 ## Upgrade
 
 ```bash
-python -m pip install --upgrade --prefer-binary "sigma-omics==0.3.3"
+python -m pip install --upgrade --prefer-binary "sigma-omics==0.3.4"
 python -m pip check
 ```
 
@@ -42,7 +42,7 @@ to the published wheel even if an old version string matches.
 
 ## Source distribution
 
-Extract the 0.3.3 source archive and run these commands from its directory:
+Extract the 0.3.4 source archive and run these commands from its directory:
 
 ```bash
 python -m pip install --prefer-binary -e ".[dev]"

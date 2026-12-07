@@ -15,10 +15,10 @@ their spatial extent and differences along the interface.
 Use Python 3.11 in a separate environment:
 
 ```bash
-python -m pip install "sigma-omics==0.3.3" jupyterlab
+python -m pip install "sigma-omics==0.3.4" jupyterlab
 ```
 
-Version 0.3.3 retains the original model and Ward programme workflow, with continuous-distance, disjoint within-side near/far and spatial-continuity corrections. Experimental consensus groups are not included. Use [saved programme assignments](docs/main_figure_programmes.md) to reproduce main-figure P labels.
+Version 0.3.4 fixes binary-anchor validation and SM feature selection in joint SM/ST objects. It retains the original model and Ward programme workflow, with continuous-distance, disjoint within-side near/far and spatial-continuity corrections. Experimental consensus groups are not included. Use [saved programme assignments](docs/main_figure_programmes.md) to reproduce main-figure P labels.
 
 Import the package as `sigma_spatial`. See [installation](docs/installation.md).
 
@@ -83,5 +83,6 @@ files are saved results, not full reproductions of every manuscript panel.
 
 - [Analysis instructions](docs/running.md).
 - [Continuous distance and near/far fixes](docs/continuous_distance.md).
-- [Clean-install test results](docs/installation_test_0.3.3.md).
+- [Release notes](docs/release_0.3.4.md).
+- [Previous clean-install results (0.3.3)](docs/installation_test_0.3.3.md).
 - [Issues](https://github.com/Elsa-bingxue/SIGMA/issues).

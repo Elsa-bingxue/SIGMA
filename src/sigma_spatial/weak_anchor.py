@@ -17,7 +17,7 @@ from .graph import gaussian_knn_graph, gaussian_label_smoothing, smooth_embeddin
 from .model import SpectralHighPassBlock
 from .preprocessing import get_msi_matrix
 from .utils import set_seed
-from .validation import validate_sigma_output
+from .validation import validate_binary_anchors, validate_sigma_output
 
 
 def anchors_from_clusters(
@@ -98,11 +98,7 @@ def _validate_weak_anchor_input(adata, anchor_key, spatial_key):
         raise ValueError("Spatial coordinates must be finite with shape (n_obs, >=2).")
     if anchor_key not in adata.obs:
         raise KeyError(f"adata.obs[{anchor_key!r}] is required")
-    anchors = adata.obs[anchor_key].to_numpy()
-    finite = ~adata.obs[anchor_key].isna().to_numpy()
-    values = set(anchors[finite].tolist())
-    if not {0, 1} <= values:
-        raise ValueError("Weak anchors must contain 1 (tumor) and 0 (non-tumor); use NaN for unknown spots.")
+    validate_binary_anchors(adata.obs[anchor_key])
 
 
 def run_sigma_weak_anchor(

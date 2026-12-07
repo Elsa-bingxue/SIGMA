@@ -25,6 +25,16 @@ REQUIRED_OUTPUT_OBSM = (
 )
 
 
+def validate_binary_anchors(anchors):
+    """Require both binary classes and allow missing observations only as unknowns."""
+    observed = set(anchors[~anchors.isna()].tolist())
+    if observed != {0, 1}:
+        raise ValueError(
+            "Anchor values must contain both 0 (non-tumor) and 1 (tumor), "
+            "and no other non-missing values; use NaN for unlabeled spots."
+        )
+
+
 def validate_sigma_input(adata, *, anchor_key, representation_key, spatial_key="spatial"):
     """Validate an AnnData object without modifying it."""
     if adata.n_obs < 3:
@@ -38,11 +48,7 @@ def validate_sigma_input(adata, *, anchor_key, representation_key, spatial_key="
         raise ValueError("Spatial coordinates contain non-finite values.")
     if anchor_key not in adata.obs:
         raise KeyError(f"adata.obs[{anchor_key!r}] is required")
-    anchors = np.asarray(adata.obs[anchor_key])
-    finite = ~np.asarray(adata.obs[anchor_key].isna())
-    observed = set(anchors[finite].tolist())
-    if not ({0, 1} <= observed or {False, True} <= observed):
-        raise ValueError("Anchor values must contain both 0 (non-tumor) and 1 (tumor); use NaN for unlabeled spots.")
+    validate_binary_anchors(adata.obs[anchor_key])
     if representation_key not in adata.obsm:
         raise KeyError(
             f"adata.obsm[{representation_key!r}] is required by the validated SIGMA model. "

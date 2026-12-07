@@ -26,7 +26,7 @@ from .workflows import (
     get_workflow_config, record_workflow_provenance,
 )
 
-__version__ = "0.3.3"
+__version__ = "0.3.4"
 __all__ = [
     "continuous_signed_distance", "contour_segments", "distances_to_segments",
     "interface_side_masks", "update_interface_coordinate",

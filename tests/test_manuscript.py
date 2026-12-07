@@ -19,4 +19,4 @@ def test_write_manuscript_manifest(tmp_path):
     path = write_manuscript_manifest(tmp_path / "manifest.json")
     payload = json.loads(path.read_text())
     assert payload == manuscript_manifest()
-    assert payload["package_version"] == "0.3.3"
+    assert payload["package_version"] == "0.3.4"

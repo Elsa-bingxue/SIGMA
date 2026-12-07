@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.4 — 7 December 2026
+
+- Require both binary anchor classes and reject other non-missing values in paired and weak-anchor workflows; preserve missing values and support nullable Boolean inputs.
+- Apply the same annotated SM column selection to fitting and downstream analysis for joint SM/ST objects. Reject conflicting annotations and ST-only matrices; preserve the independent feature axis of explicit MSI matrices.
+- Include configuration scripts in the source distribution so its regression tests can run after extraction.
+- Refresh release installation checks to use the requested version and commit.
+- Keep model architecture, losses, distance defaults and Ward programme grouping unchanged.
+
 ## 0.3.3 — 5 December 2026
 
 - Fix spatial-continuity neighbour queries, retaining the nearest other position and supporting small sections.
